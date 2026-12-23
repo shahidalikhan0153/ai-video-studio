@@ -274,6 +274,249 @@ function saveProject() {
 }
 </script>
 
+<style>
+/* SCENE 01 - CINEMATIC INTRO */
+
+#sceneOne {
+  margin: 25px 0;
+  padding: 18px;
+  border: 1px solid #3c638b;
+  border-radius: 18px;
+  background: #080e20;
+  overflow: hidden;
+}
+
+#sceneOne .cinema {
+  min-height: 340px;
+  border-radius: 14px;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%,
+    #245b91 0%, #111c42 38%, #050817 100%);
+}
+
+#sceneOne .glow {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: #36baff;
+  filter: blur(65px);
+  opacity: .35;
+  animation: sceneGlow 5s ease-in-out infinite alternate;
+}
+
+#sceneOne .cinema-content {
+  position: relative;
+  z-index: 2;
+  animation: sceneEnter 2s ease both;
+}
+
+#sceneOne .eyebrow {
+  color: #83d9ff;
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+#sceneOne .cinema h2 {
+  color: white;
+  font-size: 28px;
+  line-height: 1.4;
+  text-shadow: 0 0 22px #53bfff;
+}
+
+#sceneOne .cinema p {
+  color: #d5e7ff;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+#sceneOne .scene-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+#sceneOne .scene-controls button {
+  flex: 1;
+  min-width: 115px;
+}
+
+#sceneOne .scene-note {
+  color: #aebbd2;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@keyframes sceneGlow {
+  from { transform: scale(.8); opacity: .2; }
+  to { transform: scale(1.3); opacity: .5; }
+}
+
+@keyframes sceneEnter {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sceneOne * { animation: none !important; }
+}
+</style>
+
+<section id="sceneOne">
+  <h2>🎬 Scene 01 — Cinematic Introduction</h2>
+
+  <div class="cinema">
+    <div class="glow"></div>
+
+    <div class="cinema-content">
+      <div class="eyebrow">AI FOR HUMANITY PRESENTS</div>
+
+      <h2>ARTIFICIAL<br>INTELLIGENCE</h2>
+
+      <p>
+        इंसान का नया साथी<br>
+        या भविष्य की सबसे बड़ी चुनौती?
+      </p>
+
+      <div style="font-size:35px">🌍 ✨ 🤖</div>
+
+      <p>एक नई तकनीकी यात्रा की शुरुआत...</p>
+    </div>
+  </div>
+
+  <div class="scene-controls">
+    <button onclick="sceneOneSpeak()">▶ हिंदी Voiceover</button>
+    <button onclick="sceneOneStop()">⏹ Stop Voice</button>
+    <button onclick="sceneOneSound()">♫ Ambient Sound</button>
+    <button onclick="sceneOneSoundOff()">🔇 Sound Off</button>
+  </div>
+
+  <p class="scene-note" id="sceneOneStatus">
+    ● Scene 01 Ready — Voiceover शुरू करने के लिए बटन दबाएँ।
+  </p>
+
+  <p class="scene-note">
+    आवाज़ आपके फोन के उपलब्ध Hindi Text-to-Speech Voice पर निर्भर करेगी।
+  </p>
+</section>
+
+<script>
+const sceneOneNarration =
+"कल्पना कीजिए एक ऐसी दुनिया की, " +
+"जहाँ मशीनें सिर्फ हमारे आदेशों का पालन नहीं करतीं, " +
+"बल्कि भाषा समझती हैं, सवालों के जवाब देती हैं, " +
+"और कठिन समस्याओं को हल करने में हमारी मदद करती हैं। " +
+"इसे हम कहते हैं आर्टिफिशियल इंटेलिजेंस। " +
+"आज आर्टिफिशियल इंटेलिजेंस शिक्षा, चिकित्सा, " +
+"विज्ञान और हमारे रोजमर्रा के जीवन का हिस्सा बन रही है। " +
+"लेकिन इसके साथ एक बड़ा सवाल भी खड़ा है। " +
+"क्या यह तकनीक इंसान की सबसे बड़ी मददगार बनेगी, " +
+"या हमारे सामने नई चुनौतियाँ खड़ी करेगी? " +
+"आइए समझते हैं आर्टिफिशियल इंटेलिजेंस की दुनिया, " +
+"इसके फायदे, इसके खतरे और इसके जिम्मेदार इस्तेमाल की कहानी।";
+
+function sceneOneSpeak() {
+  if (!("speechSynthesis" in window)) {
+    document.getElementById("sceneOneStatus").textContent =
+      "आपके Browser में Voiceover सुविधा उपलब्ध नहीं है।";
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const voice = new SpeechSynthesisUtterance(sceneOneNarration);
+  voice.lang = "hi-IN";
+  voice.rate = 0.88;
+  voice.pitch = 1;
+  voice.volume = 1;
+
+  voice.onstart = function() {
+    document.getElementById("sceneOneStatus").textContent =
+      "▶ Scene 01 Voiceover Playing";
+  };
+
+  voice.onend = function() {
+    document.getElementById("sceneOneStatus").textContent =
+      "✓ Scene 01 Voiceover Completed";
+  };
+
+  voice.onerror = function() {
+    document.getElementById("sceneOneStatus").textContent =
+      "Voiceover नहीं चल पाया। Browser की आवाज़ Settings जाँचें।";
+  };
+
+  speechSynthesis.speak(voice);
+}
+
+function sceneOneStop() {
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+
+  document.getElementById("sceneOneStatus").textContent =
+    "⏹ Voiceover Stopped";
+}
+
+let sceneOneAudio;
+
+function sceneOneSound() {
+  try {
+    const AudioContext =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContext) {
+      document.getElementById("sceneOneStatus").textContent =
+        "इस Browser में Ambient Sound उपलब्ध नहीं है।";
+      return;
+    }
+
+    if (!sceneOneAudio) {
+      sceneOneAudio = new AudioContext();
+
+      const oscillator = sceneOneAudio.createOscillator();
+      const volume = sceneOneAudio.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = 110;
+      volume.gain.value = 0.025;
+
+      oscillator.connect(volume);
+      volume.connect(sceneOneAudio.destination);
+      oscillator.start();
+
+      sceneOneAudio.oscillator = oscillator;
+      sceneOneAudio.volume = volume;
+    }
+
+    sceneOneAudio.resume();
+
+    document.getElementById("sceneOneStatus").textContent =
+      "♫ Ambient Sound On";
+  } catch (error) {
+    document.getElementById("sceneOneStatus").textContent =
+      "Sound शुरू नहीं हो पाया।";
+  }
+}
+
+function sceneOneSoundOff() {
+  if (sceneOneAudio) {
+    sceneOneAudio.suspend();
+  }
+
+  document.getElementById("sceneOneStatus").textContent =
+    "🔇 Ambient Sound Off";
+}
+</script>
+
 </body>
 </html>
 
