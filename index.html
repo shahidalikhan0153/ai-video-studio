@@ -1,1 +1,279 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Video Studio</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: white;
+}
+
+header {
+  padding: 20px;
+  background: #151d32;
+  border-bottom: 1px solid #293653;
+}
+
+header h1 {
+  margin: 0;
+  color: #71d7ff;
+  font-size: 25px;
+}
+
+header p {
+  color: #aab5ca;
+  font-size: 13px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 18px;
+}
+
+.panel {
+  background: #151d32;
+  border: 1px solid #293653;
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-size: 18px;
+  color: #71d7ff;
+}
+
+.preview {
+  min-height: 210px;
+  background: linear-gradient(135deg, #142c52, #401e58);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.preview h2 {
+  color: white;
+  font-size: 25px;
+}
+
+button {
+  background: #168ed0;
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  margin: 5px 3px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 15px;
+  border-radius: 8px;
+  border: 1px solid #35435f;
+  background: #0b1020;
+  color: white;
+}
+
+.scene {
+  background: #202b43;
+  padding: 13px;
+  border-radius: 9px;
+  margin: 9px 0;
+  cursor: pointer;
+}
+
+.scene:hover {
+  background: #304260;
+}
+
+.scene p {
+  color: #b7c3d8;
+  font-size: 13px;
+}
+
+.status {
+  color: #6ee7a0;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  color: #8290a8;
+  padding: 25px;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎬 AI Video Studio</h1>
+  <p>Created by AI FOR HUMANITY</p>
+</header>
+
+<div class="container">
+
+  <section class="panel">
+    <h2>🎥 Documentary Preview</h2>
+
+    <div class="preview">
+      <div>
+        <h2 id="previewTitle">
+          AI: इंसान का नया साथी?
+        </h2>
+        <p id="previewText">
+          भविष्य की तकनीक को समझने की एक नई यात्रा।
+        </p>
+      </div>
+    </div>
+
+    <p class="status" id="status">
+      ● Studio Ready
+    </p>
+
+    <button onclick="playPreview()">▶ Preview</button>
+    <button onclick="pausePreview()">⏸ Pause</button>
+  </section>
+
+  <section class="panel">
+    <h2>⚙️ Project Settings</h2>
+
+    <label>Documentary Name</label>
+    <input id="projectName"
+      value="AI: इंसान का नया साथी या चुनौती?">
+
+    <label>Video Format</label>
+    <select id="format">
+      <option>16:9 YouTube Documentary</option>
+      <option>9:16 Instagram Reel</option>
+    </select>
+
+    <label>Video Duration</label>
+    <input value="8 Minutes" readonly>
+
+    <button onclick="saveProject()">
+      Save Project
+    </button>
+  </section>
+
+  <section class="panel">
+    <h2>📽️ Documentary Scenes</h2>
+
+    <div class="scene"
+      onclick="showScene(0)">
+      <strong>Scene 01 — Introduction</strong>
+      <p>AI क्या है और यह कैसे काम करता है?</p>
+    </div>
+
+    <div class="scene"
+      onclick="showScene(1)">
+      <strong>Scene 02 — AI का इतिहास</strong>
+      <p>Artificial Intelligence की शुरुआत।</p>
+    </div>
+
+    <div class="scene"
+      onclick="showScene(2)">
+      <strong>Scene 03 — आज की दुनिया</strong>
+      <p>हमारी जिंदगी में AI का इस्तेमाल।</p>
+    </div>
+
+    <div class="scene"
+      onclick="showScene(3)">
+      <strong>Scene 04 — फायदे और चुनौतियाँ</strong>
+      <p>AI के अवसर और जोखिम।</p>
+    </div>
+
+    <div class="scene"
+      onclick="showScene(4)">
+      <strong>Scene 05 — भविष्य</strong>
+      <p>इंसान और AI का आने वाला कल।</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  AI FOR HUMANITY © 2026
+  <br>
+  Learn • Create • Educate
+</footer>
+
+<script>
+const scenes = [
+  {
+    title: "AI क्या है?",
+    text: "आइए समझते हैं Artificial Intelligence की दुनिया।"
+  },
+  {
+    title: "AI का इतिहास",
+    text: "एक विचार से आधुनिक तकनीक तक का सफर।"
+  },
+  {
+    title: "आज की दुनिया में AI",
+    text: "शिक्षा, चिकित्सा और रोजमर्रा के कामों में AI।"
+  },
+  {
+    title: "AI के फायदे और चुनौतियाँ",
+    text: "तकनीक के साथ जिम्मेदारी भी जरूरी है।"
+  },
+  {
+    title: "AI का भविष्य",
+    text: "इंसान और तकनीक साथ मिलकर आगे बढ़ें।"
+  }
+];
+
+function showScene(index) {
+  document.getElementById("previewTitle").textContent =
+    scenes[index].title;
+
+  document.getElementById("previewText").textContent =
+    scenes[index].text;
+
+  document.getElementById("status").textContent =
+    "● Scene " + (index + 1) + " Selected";
+}
+
+function playPreview() {
+  document.getElementById("status").textContent =
+    "▶ Preview Playing";
+}
+
+function pausePreview() {
+  document.getElementById("status").textContent =
+    "⏸ Preview Paused";
+}
+
+function saveProject() {
+  const name =
+    document.getElementById("projectName").value;
+
+  document.getElementById("status").textContent =
+    "✓ Project Saved: " + name;
+}
+</script>
+
+</body>
+</html>
+
